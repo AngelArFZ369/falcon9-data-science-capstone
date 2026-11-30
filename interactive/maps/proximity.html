@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_974d968eeb2457f03e6465b3d8b02bf2 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/gh/ardhi/Leaflet.MousePosition/src/L.Control.MousePosition.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ardhi/Leaflet.MousePosition/src/L.Control.MousePosition.min.css"/>
+</head>
+<body>
+    
+    
+    <aside style='position:fixed;top:14px;right:14px;z-index:9999;background:#fff;
+      color:#15304b;font:15px Segoe UI,Arial,sans-serif;margin:0;padding:13px 16px;
+      border-radius:9px;border:1px solid #d8e0e9;box-shadow:0 2px 10px #8894a244'>
+      <strong style='font-size:18px'>LC-39A geographic context</strong><div style='margin-top:5px'><span style='color:#D2792B'>●</span> Atlantic shoreline · 6.44 km</div><div style='margin-top:5px'><span style='color:#835AC1'>●</span> Nearest mapped rail segment · 0.69 km</div><div style='margin-top:5px'><span style='color:#295B9B'>●</span> Nearest mapped secondary road · 5.25 km</div><div style='margin-top:5px'><span style='color:#007F83'>●</span> Titusville Census internal point · 16.95 km</div><div style='margin-top:5px'>Straight-line distance · Census TIGERweb and OpenStreetMap</div></aside>
+    
+            <div class="folium-map" id="map_974d968eeb2457f03e6465b3d8b02bf2" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_974d968eeb2457f03e6465b3d8b02bf2 = L.map(
+                "map_974d968eeb2457f03e6465b3d8b02bf2",
+                {
+                    center: [28.57, -80.71],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_974d968eeb2457f03e6465b3d8b02bf2);
+
+            
+
+        
+    
+            var tile_layer_8f9bf52d39fba9f47a2746e7b566765a = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_8f9bf52d39fba9f47a2746e7b566765a.addTo(map_974d968eeb2457f03e6465b3d8b02bf2);
+        
+    
+            var marker_4e4771abdc940e5902c3d16e2f8f7920 = L.marker(
+                [28.57325457, -80.64689529],
+                {
+}
+            ).addTo(map_974d968eeb2457f03e6465b3d8b02bf2);
+        
+    
+            var icon_d2cc2dbe50c67774f9550141e6b0974f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkblue",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_462fee8ed9cce4ead053eb069f36d52c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_941ea103e3d3b9d51631e0e525a9cf0a = $(`<div id="html_941ea103e3d3b9d51631e0e525a9cf0a" style="width: 100.0%; height: 100.0%;">KSC LC-39A</div>`)[0];
+                popup_462fee8ed9cce4ead053eb069f36d52c.setContent(html_941ea103e3d3b9d51631e0e525a9cf0a);
+            
+        
+
+        marker_4e4771abdc940e5902c3d16e2f8f7920.bindPopup(popup_462fee8ed9cce4ead053eb069f36d52c)
+        ;
+
+        
+    
+    
+            marker_4e4771abdc940e5902c3d16e2f8f7920.bindTooltip(
+                `<div>
+                     KSC LC-39A
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4e4771abdc940e5902c3d16e2f8f7920.setIcon(icon_d2cc2dbe50c67774f9550141e6b0974f);
+            
+    
+            var poly_line_0e53708334da6a074336ee0c83ac8844 = L.polyline(
+                [[28.57325457, -80.64689529], [28.608520342626274, -80.59452267639475]],
+                {"bubblingMouseEvents": true, "color": "#D2792B", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#D2792B", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_974d968eeb2457f03e6465b3d8b02bf2);
+        
+    
+            poly_line_0e53708334da6a074336ee0c83ac8844.bindTooltip(
+                `<div>
+                     Atlantic shoreline · 6.44 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7e385cb8c3b5888eb11bf36d9a2a30b1 = L.circleMarker(
+                [28.608520342626274, -80.59452267639475],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#D2792B", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1.5}
+            ).addTo(map_974d968eeb2457f03e6465b3d8b02bf2);
+        
+    
+        var popup_38134e9da0429f2e4dd696f7d9ffd154 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_45a629619d0f173c056bc90cce5ca8d2 = $(`<div id="html_45a629619d0f173c056bc90cce5ca8d2" style="width: 100.0%; height: 100.0%;">Atlantic shoreline · 6.44 km</div>`)[0];
+                popup_38134e9da0429f2e4dd696f7d9ffd154.setContent(html_45a629619d0f173c056bc90cce5ca8d2);
+            
+        
+
+        circle_marker_7e385cb8c3b5888eb11bf36d9a2a30b1.bindPopup(popup_38134e9da0429f2e4dd696f7d9ffd154)
+        ;
+
+        
+    
+    
+            circle_marker_7e385cb8c3b5888eb11bf36d9a2a30b1.bindTooltip(
+                `<div>
+                     Atlantic shoreline · 6.44 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_f0048bf734e8f94c264c34338caabb55 = L.polyline(
+                [[28.57325457, -80.64689529], [28.57249499968983, -80.65395000030412]],
+                {"bubblingMouseEvents": true, "color": "#835AC1", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#835AC1", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_974d968eeb2457f03e6465b3d8b02bf2);
+        
+    
+            poly_line_f0048bf734e8f94c264c34338caabb55.bindTooltip(
+                `<div>
+                     Nearest mapped rail segment · 0.69 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7dfa2b0e7c43fd02b8734ace60df4c01 = L.circleMarker(
+                [28.57249499968983, -80.65395000030412],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#835AC1", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1.5}
+            ).addTo(map_974d968eeb2457f03e6465b3d8b02bf2);
+        
+    
+        var popup_94c6385a33e29316839dc8ad4506c050 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_276ddac1b89fdf1dfbe0fd87b09172e8 = $(`<div id="html_276ddac1b89fdf1dfbe0fd87b09172e8" style="width: 100.0%; height: 100.0%;">Nearest mapped rail segment · 0.69 km</div>`)[0];
+                popup_94c6385a33e29316839dc8ad4506c050.setContent(html_276ddac1b89fdf1dfbe0fd87b09172e8);
+            
+        
+
+        circle_marker_7dfa2b0e7c43fd02b8734ace60df4c01.bindPopup(popup_94c6385a33e29316839dc8ad4506c050)
+        ;
+
+        
+    
+    
+            circle_marker_7dfa2b0e7c43fd02b8734ace60df4c01.bindTooltip(
+                `<div>
+                     Nearest mapped rail segment · 0.69 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_0444bd5e9a587bfbc17136beb07db0d9 = L.polyline(
+                [[28.57325457, -80.64689529], [28.5260732742238, -80.64748532092212]],
+                {"bubblingMouseEvents": true, "color": "#295B9B", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#295B9B", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_974d968eeb2457f03e6465b3d8b02bf2);
+        
+    
+            poly_line_0444bd5e9a587bfbc17136beb07db0d9.bindTooltip(
+                `<div>
+                     Nearest mapped secondary road · 5.25 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7064272fb4910b14c1a14ead7188e307 = L.circleMarker(
+                [28.5260732742238, -80.64748532092212],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#295B9B", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1.5}
+            ).addTo(map_974d968eeb2457f03e6465b3d8b02bf2);
+        
+    
+        var popup_534845f0589b8639dba276574b316279 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d0ea71e62b66ec476259fb305a63abfe = $(`<div id="html_d0ea71e62b66ec476259fb305a63abfe" style="width: 100.0%; height: 100.0%;">Nearest mapped secondary road · 5.25 km</div>`)[0];
+                popup_534845f0589b8639dba276574b316279.setContent(html_d0ea71e62b66ec476259fb305a63abfe);
+            
+        
+
+        circle_marker_7064272fb4910b14c1a14ead7188e307.bindPopup(popup_534845f0589b8639dba276574b316279)
+        ;
+
+        
+    
+    
+            circle_marker_7064272fb4910b14c1a14ead7188e307.bindTooltip(
+                `<div>
+                     Nearest mapped secondary road · 5.25 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_d45eeb270cb79bc80423d8a81cfe5f51 = L.polyline(
+                [[28.57325457, -80.64689529], [28.5728857, -80.8204237]],
+                {"bubblingMouseEvents": true, "color": "#007F83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#007F83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_974d968eeb2457f03e6465b3d8b02bf2);
+        
+    
+            poly_line_d45eeb270cb79bc80423d8a81cfe5f51.bindTooltip(
+                `<div>
+                     Titusville Census internal point · 16.95 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1b35ef3b5e5b087962bf9bec81faece2 = L.circleMarker(
+                [28.5728857, -80.8204237],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#007F83", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1.5}
+            ).addTo(map_974d968eeb2457f03e6465b3d8b02bf2);
+        
+    
+        var popup_f7f7622a2c2db6e72dbce545e750ea8f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a31557ae80ec58ddd50812a1b1fec94f = $(`<div id="html_a31557ae80ec58ddd50812a1b1fec94f" style="width: 100.0%; height: 100.0%;">Titusville Census internal point · 16.95 km</div>`)[0];
+                popup_f7f7622a2c2db6e72dbce545e750ea8f.setContent(html_a31557ae80ec58ddd50812a1b1fec94f);
+            
+        
+
+        circle_marker_1b35ef3b5e5b087962bf9bec81faece2.bindPopup(popup_f7f7622a2c2db6e72dbce545e750ea8f)
+        ;
+
+        
+    
+    
+            circle_marker_1b35ef3b5e5b087962bf9bec81faece2.bindTooltip(
+                `<div>
+                     Titusville Census internal point · 16.95 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            map_974d968eeb2457f03e6465b3d8b02bf2.fitBounds(
+                [[28.48, -80.87], [28.64, -80.59]],
+                {"maxZoom": 12, "padding": [45, 45]}
+            );
+        
+    
+            var mouse_position_5e259fab1a18bee7f441cc196ca49317 = new L.Control.MousePosition(
+                {
+  "position": "bottomleft",
+  "separator": " \u00b7 ",
+  "emptyString": "Unavailable",
+  "lngFirst": false,
+  "numDigits": 4,
+  "prefix": "",
+}
+            );
+            mouse_position_5e259fab1a18bee7f441cc196ca49317.options["latFormatter"] =
+                undefined;
+            mouse_position_5e259fab1a18bee7f441cc196ca49317.options["lngFormatter"] =
+                undefined;
+            map_974d968eeb2457f03e6465b3d8b02bf2.addControl(mouse_position_5e259fab1a18bee7f441cc196ca49317);
+        
+</script>
+</html>

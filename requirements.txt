@@ -1,0 +1,14 @@
+beautifulsoup4>=4.12,<5
+dash>=3,<5
+folium>=0.16,<1
+jupyter>=1.1,<2
+lxml>=4.9,<7
+matplotlib>=3.8,<4
+nbformat>=5.9,<6
+numpy>=1.26,<3
+pandas>=2.1,<4
+plotly>=5.20,<7
+requests>=2.31,<3
+scikit-learn>=1.4,<2
+seaborn>=0.13,<1
+shapely>=2,<3

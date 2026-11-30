@@ -1,0 +1,243 @@
+{
+  "sample_size": 90,
+  "train_size": 72,
+  "test_size": 18,
+  "test_class_counts": [
+    6,
+    12
+  ],
+  "labels": [
+    "Did not land",
+    "Landed"
+  ],
+  "matrix_order": "Rows = observed, columns = predicted, in the displayed label order.",
+  "scikit_learn": "1.0.2",
+  "split": "80/20 random split, random_state=2; tuning on 10 stratified training folds.",
+  "primary": {
+    "feature_count": 20,
+    "selected_by_cv": "Support vector machine",
+    "cv_ties": [
+      "Support vector machine"
+    ],
+    "models": [
+      {
+        "name": "Logistic regression",
+        "cv_accuracy": 0.7375,
+        "test_accuracy": 0.7777777777777778,
+        "balanced_test_accuracy": 0.75,
+        "confusion_matrix": [
+          [
+            4,
+            2
+          ],
+          [
+            2,
+            10
+          ]
+        ],
+        "best_params": {
+          "logisticregression__C": 0.1,
+          "logisticregression__solver": "lbfgs"
+        }
+      },
+      {
+        "name": "Support vector machine",
+        "cv_accuracy": 0.7767857142857142,
+        "test_accuracy": 0.7777777777777778,
+        "balanced_test_accuracy": 0.75,
+        "confusion_matrix": [
+          [
+            4,
+            2
+          ],
+          [
+            2,
+            10
+          ]
+        ],
+        "best_params": {
+          "svc__C": 1000.0,
+          "svc__gamma": 0.001,
+          "svc__kernel": "linear"
+        }
+      },
+      {
+        "name": "Decision tree",
+        "cv_accuracy": 0.7625,
+        "test_accuracy": 0.6666666666666666,
+        "balanced_test_accuracy": 0.6666666666666666,
+        "confusion_matrix": [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            8
+          ]
+        ],
+        "best_params": {
+          "criterion": "gini",
+          "max_depth": 8,
+          "max_features": "sqrt",
+          "min_samples_leaf": 1,
+          "min_samples_split": 5,
+          "splitter": "random"
+        }
+      },
+      {
+        "name": "K-nearest neighbors",
+        "cv_accuracy": 0.7375,
+        "test_accuracy": 0.7222222222222222,
+        "balanced_test_accuracy": 0.6666666666666667,
+        "confusion_matrix": [
+          [
+            3,
+            3
+          ],
+          [
+            2,
+            10
+          ]
+        ],
+        "best_params": {
+          "kneighborsclassifier__n_neighbors": 7,
+          "kneighborsclassifier__p": 2
+        }
+      },
+      {
+        "name": "Majority baseline",
+        "cv_accuracy": 0.6678571428571429,
+        "test_accuracy": 0.6666666666666666,
+        "balanced_test_accuracy": 0.5,
+        "confusion_matrix": [
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            12
+          ]
+        ],
+        "best_params": {}
+      }
+    ]
+  },
+  "lab_reference": {
+    "feature_count": 83,
+    "selected_by_cv": "Decision tree",
+    "cv_ties": [
+      "Decision tree"
+    ],
+    "models": [
+      {
+        "name": "Logistic regression",
+        "cv_accuracy": 0.8464285714285713,
+        "test_accuracy": 0.8333333333333334,
+        "balanced_test_accuracy": 0.75,
+        "confusion_matrix": [
+          [
+            3,
+            3
+          ],
+          [
+            0,
+            12
+          ]
+        ],
+        "best_params": {
+          "logisticregression__C": 0.01,
+          "logisticregression__solver": "lbfgs"
+        }
+      },
+      {
+        "name": "Support vector machine",
+        "cv_accuracy": 0.8214285714285714,
+        "test_accuracy": 0.8333333333333334,
+        "balanced_test_accuracy": 0.75,
+        "confusion_matrix": [
+          [
+            3,
+            3
+          ],
+          [
+            0,
+            12
+          ]
+        ],
+        "best_params": {
+          "svc__C": 0.03162277660168379,
+          "svc__gamma": 0.001,
+          "svc__kernel": "linear"
+        }
+      },
+      {
+        "name": "Decision tree",
+        "cv_accuracy": 0.875,
+        "test_accuracy": 0.9444444444444444,
+        "balanced_test_accuracy": 0.9166666666666667,
+        "confusion_matrix": [
+          [
+            5,
+            1
+          ],
+          [
+            0,
+            12
+          ]
+        ],
+        "best_params": {
+          "criterion": "entropy",
+          "max_depth": 8,
+          "max_features": "sqrt",
+          "min_samples_leaf": 2,
+          "min_samples_split": 2,
+          "splitter": "random"
+        }
+      },
+      {
+        "name": "K-nearest neighbors",
+        "cv_accuracy": 0.8482142857142858,
+        "test_accuracy": 0.8333333333333334,
+        "balanced_test_accuracy": 0.75,
+        "confusion_matrix": [
+          [
+            3,
+            3
+          ],
+          [
+            0,
+            12
+          ]
+        ],
+        "best_params": {
+          "kneighborsclassifier__n_neighbors": 10,
+          "kneighborsclassifier__p": 1
+        }
+      },
+      {
+        "name": "Majority baseline",
+        "cv_accuracy": 0.6678571428571429,
+        "test_accuracy": 0.6666666666666666,
+        "balanced_test_accuracy": 0.5,
+        "confusion_matrix": [
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            12
+          ]
+        ],
+        "best_params": {}
+      }
+    ]
+  },
+  "sources": [
+    "https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBM-DS0321EN-SkillsNetwork/datasets/dataset_part_2.csv",
+    "https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBM-DS0321EN-SkillsNetwork/datasets/dataset_part_3.csv"
+  ],
+  "takeaway": "The reduced set removes flight and booster identifiers, landing-pad fields, and recovery hardware flags. The full lab set is a retrospective sensitivity check. A single 18-flight holdout cannot establish future performance."
+}

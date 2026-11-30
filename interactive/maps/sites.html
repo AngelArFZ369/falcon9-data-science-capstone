@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_16a34c08fa36de2c46a2afa41d3e66ce {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+    <aside style='position:fixed;top:14px;right:14px;z-index:9999;background:#fff;
+      color:#15304b;font:15px Segoe UI,Arial,sans-serif;margin:0;padding:13px 16px;
+      border-radius:9px;border:1px solid #d8e0e9;box-shadow:0 2px 10px #8894a244'>
+      <strong style='font-size:18px'>Launch sites · 56 records</strong><div style='margin-top:5px'><span style='color:#295B9B'>●</span> CCAFS LC-40 · 7/26 successful</div><div style='margin-top:5px'><span style='color:#D2792B'>●</span> VAFB SLC-4E · 4/10 successful</div><div style='margin-top:5px'><span style='color:#007F83'>●</span> KSC LC-39A · 10/13 successful</div><div style='margin-top:5px'><span style='color:#835AC1'>●</span> CCAFS SLC-40 · 3/7 successful</div><div style='margin-top:5px'>Florida sites overlap at national scale.</div></aside>
+    
+            <div class="folium-map" id="map_16a34c08fa36de2c46a2afa41d3e66ce" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_16a34c08fa36de2c46a2afa41d3e66ce = L.map(
+                "map_16a34c08fa36de2c46a2afa41d3e66ce",
+                {
+                    center: [32.0, -99.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_16a34c08fa36de2c46a2afa41d3e66ce);
+
+            
+
+        
+    
+            var tile_layer_61c71875807aaef8b656d82476de60d1 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_61c71875807aaef8b656d82476de60d1.addTo(map_16a34c08fa36de2c46a2afa41d3e66ce);
+        
+    
+            var circle_marker_cef49d58480e74501703321a2469ba9b = L.circleMarker(
+                [28.56230197, -80.57735648],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#295B9B", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(map_16a34c08fa36de2c46a2afa41d3e66ce);
+        
+    
+        var popup_d064a9ea510a7ef08f4c16fbfdbeaee3 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a9a37597a51da8aac73d61a9a32dee29 = $(`<div id="html_a9a37597a51da8aac73d61a9a32dee29" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 · 7/26 successful</div>`)[0];
+                popup_d064a9ea510a7ef08f4c16fbfdbeaee3.setContent(html_a9a37597a51da8aac73d61a9a32dee29);
+            
+        
+
+        circle_marker_cef49d58480e74501703321a2469ba9b.bindPopup(popup_d064a9ea510a7ef08f4c16fbfdbeaee3)
+        ;
+
+        
+    
+    
+            circle_marker_cef49d58480e74501703321a2469ba9b.bindTooltip(
+                `<div>
+                     CCAFS LC-40 · 7/26 successful
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9199a73411c70dafa8c02d94439435f9 = L.circleMarker(
+                [34.63283416, -120.6107455],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#D2792B", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(map_16a34c08fa36de2c46a2afa41d3e66ce);
+        
+    
+        var popup_5f889029f7dbf5f89a728ffee17a359d = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_80448c6506d971899bd6c11b66ef3611 = $(`<div id="html_80448c6506d971899bd6c11b66ef3611" style="width: 100.0%; height: 100.0%;">VAFB SLC-4E · 4/10 successful</div>`)[0];
+                popup_5f889029f7dbf5f89a728ffee17a359d.setContent(html_80448c6506d971899bd6c11b66ef3611);
+            
+        
+
+        circle_marker_9199a73411c70dafa8c02d94439435f9.bindPopup(popup_5f889029f7dbf5f89a728ffee17a359d)
+        ;
+
+        
+    
+    
+            circle_marker_9199a73411c70dafa8c02d94439435f9.bindTooltip(
+                `<div>
+                     VAFB SLC-4E · 4/10 successful
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c122e4f1c23033e36922b71c4bf3d17e = L.circleMarker(
+                [28.57325457, -80.64689529],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#007F83", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(map_16a34c08fa36de2c46a2afa41d3e66ce);
+        
+    
+        var popup_d034913c2cd0a5c0c9ea8c9a3264dfec = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_adf4c3e822f17085e34ff0d3d40ab148 = $(`<div id="html_adf4c3e822f17085e34ff0d3d40ab148" style="width: 100.0%; height: 100.0%;">KSC LC-39A · 10/13 successful</div>`)[0];
+                popup_d034913c2cd0a5c0c9ea8c9a3264dfec.setContent(html_adf4c3e822f17085e34ff0d3d40ab148);
+            
+        
+
+        circle_marker_c122e4f1c23033e36922b71c4bf3d17e.bindPopup(popup_d034913c2cd0a5c0c9ea8c9a3264dfec)
+        ;
+
+        
+    
+    
+            circle_marker_c122e4f1c23033e36922b71c4bf3d17e.bindTooltip(
+                `<div>
+                     KSC LC-39A · 10/13 successful
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0443ec0e36d4ad684afce1a40fe64206 = L.circleMarker(
+                [28.56319718, -80.57682003],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#835AC1", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(map_16a34c08fa36de2c46a2afa41d3e66ce);
+        
+    
+        var popup_8227b7a124cade56dc6b3dd6575fcd69 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_05f011af771c88806fb24676b8029456 = $(`<div id="html_05f011af771c88806fb24676b8029456" style="width: 100.0%; height: 100.0%;">CCAFS SLC-40 · 3/7 successful</div>`)[0];
+                popup_8227b7a124cade56dc6b3dd6575fcd69.setContent(html_05f011af771c88806fb24676b8029456);
+            
+        
+
+        circle_marker_0443ec0e36d4ad684afce1a40fe64206.bindPopup(popup_8227b7a124cade56dc6b3dd6575fcd69)
+        ;
+
+        
+    
+    
+            circle_marker_0443ec0e36d4ad684afce1a40fe64206.bindTooltip(
+                `<div>
+                     CCAFS SLC-40 · 3/7 successful
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            map_16a34c08fa36de2c46a2afa41d3e66ce.fitBounds(
+                [[28.56230197, -80.57735648], [34.63283416, -120.6107455], [28.57325457, -80.64689529], [28.56319718, -80.57682003]],
+                {"maxZoom": 6, "padding": [95, 70]}
+            );
+        
+</script>
+</html>

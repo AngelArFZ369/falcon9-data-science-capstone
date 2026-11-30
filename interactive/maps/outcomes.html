@@ -1,0 +1,2935 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_03e6f9533007bbc4fca2e147f3f85907 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+</head>
+<body>
+    
+    
+    <aside style='position:fixed;top:14px;right:14px;z-index:9999;background:#fff;
+      color:#15304b;font:15px Segoe UI,Arial,sans-serif;margin:0;padding:13px 16px;
+      border-radius:9px;border:1px solid #d8e0e9;box-shadow:0 2px 10px #8894a244'>
+      <strong style='font-size:18px'>Explore flight outcomes</strong><div style='margin-top:5px'><span style='color:#25874d'>●</span> Successful landing</div><div style='margin-top:5px'><span style='color:#bb493d'>●</span> No successful landing</div><div style='margin-top:5px'>Select a cluster to expand overlapping flights.</div></aside>
+    
+            <div class="folium-map" id="map_03e6f9533007bbc4fca2e147f3f85907" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_03e6f9533007bbc4fca2e147f3f85907 = L.map(
+                "map_03e6f9533007bbc4fca2e147f3f85907",
+                {
+                    center: [28.57, -80.61],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 11,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_03e6f9533007bbc4fca2e147f3f85907);
+
+            
+
+        
+    
+            var tile_layer_f8c28d563250c2a9540ef696ee8d88c9 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_f8c28d563250c2a9540ef696ee8d88c9.addTo(map_03e6f9533007bbc4fca2e147f3f85907);
+        
+    
+            map_03e6f9533007bbc4fca2e147f3f85907.fitBounds(
+                [[28.52, -80.71], [28.63, -80.51]],
+                {"maxZoom": 12, "padding": [40, 40]}
+            );
+        
+    
+            var marker_cluster_d2e11d1634ea9b787d88508f5ada68eb = L.markerClusterGroup(
+                {
+  "maxClusterRadius": 29,
+  "spiderfyOnEveryZoom": true,
+}
+            );
+        
+    
+            var marker_c0ba77254fade57aa28c2b188c26bcf0 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_9eeeb231e1954c81f2c0988667448057 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a916bb585097babea3eadf4603b651de = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_0a96b27727a47119a7c38da1bfa0016c = $(`<div id="html_0a96b27727a47119a7c38da1bfa0016c" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 | Flight 1 · 2010-06-04 | Failure   (parachute)</div>`)[0];
+                popup_a916bb585097babea3eadf4603b651de.setContent(html_0a96b27727a47119a7c38da1bfa0016c);
+            
+        
+
+        marker_c0ba77254fade57aa28c2b188c26bcf0.bindPopup(popup_a916bb585097babea3eadf4603b651de)
+        ;
+
+        
+    
+    
+            marker_c0ba77254fade57aa28c2b188c26bcf0.bindTooltip(
+                `<div>
+                     Flight 1 · 2010-06-04
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c0ba77254fade57aa28c2b188c26bcf0.setIcon(icon_9eeeb231e1954c81f2c0988667448057);
+            
+    
+            var marker_0d8558052d919da214ef5104a12b3f9d = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_54455e260176a2495a0481930cc143f4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_17f83e9affe242b6e61c97350f115652 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_6ae277804631c24e86d24c06a3c02e22 = $(`<div id="html_6ae277804631c24e86d24c06a3c02e22" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 | Flight 2 · 2010-12-08 | Failure   (parachute)</div>`)[0];
+                popup_17f83e9affe242b6e61c97350f115652.setContent(html_6ae277804631c24e86d24c06a3c02e22);
+            
+        
+
+        marker_0d8558052d919da214ef5104a12b3f9d.bindPopup(popup_17f83e9affe242b6e61c97350f115652)
+        ;
+
+        
+    
+    
+            marker_0d8558052d919da214ef5104a12b3f9d.bindTooltip(
+                `<div>
+                     Flight 2 · 2010-12-08
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0d8558052d919da214ef5104a12b3f9d.setIcon(icon_54455e260176a2495a0481930cc143f4);
+            
+    
+            var marker_dba8e07675a14e6caa44091cde56c8de = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_bcaa2e5c1b61fd0bc765efa93f721a2c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d1f49528cba51c7146c3aa3966da3565 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_3b0f7da8a6856840a6c960fd82b8333e = $(`<div id="html_3b0f7da8a6856840a6c960fd82b8333e" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 | Flight 3 · 2012-05-22 | No attempt</div>`)[0];
+                popup_d1f49528cba51c7146c3aa3966da3565.setContent(html_3b0f7da8a6856840a6c960fd82b8333e);
+            
+        
+
+        marker_dba8e07675a14e6caa44091cde56c8de.bindPopup(popup_d1f49528cba51c7146c3aa3966da3565)
+        ;
+
+        
+    
+    
+            marker_dba8e07675a14e6caa44091cde56c8de.bindTooltip(
+                `<div>
+                     Flight 3 · 2012-05-22
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_dba8e07675a14e6caa44091cde56c8de.setIcon(icon_bcaa2e5c1b61fd0bc765efa93f721a2c);
+            
+    
+            var marker_1f45a3b691f0a398f235c9294120e6af = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_d52a1977da95b77cc0b2e61569329ea0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_703fdec35629c441066bfb74d592dcb8 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_632c53cc0dae7d3f42d5069175f6d9b8 = $(`<div id="html_632c53cc0dae7d3f42d5069175f6d9b8" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 | Flight 4 · 2012-10-08 | No attempt</div>`)[0];
+                popup_703fdec35629c441066bfb74d592dcb8.setContent(html_632c53cc0dae7d3f42d5069175f6d9b8);
+            
+        
+
+        marker_1f45a3b691f0a398f235c9294120e6af.bindPopup(popup_703fdec35629c441066bfb74d592dcb8)
+        ;
+
+        
+    
+    
+            marker_1f45a3b691f0a398f235c9294120e6af.bindTooltip(
+                `<div>
+                     Flight 4 · 2012-10-08
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1f45a3b691f0a398f235c9294120e6af.setIcon(icon_d52a1977da95b77cc0b2e61569329ea0);
+            
+    
+            var marker_4c84db789756b99cc17a5ec1d72057a4 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_6ed193597762d7fd8ddeeb567e6e67ff = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9cdfd4e8913e9a29081023819fbe3a3d = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_4148dde8ecd125b39040b12524d4ecda = $(`<div id="html_4148dde8ecd125b39040b12524d4ecda" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 | Flight 5 · 2013-03-01 | No attempt</div>`)[0];
+                popup_9cdfd4e8913e9a29081023819fbe3a3d.setContent(html_4148dde8ecd125b39040b12524d4ecda);
+            
+        
+
+        marker_4c84db789756b99cc17a5ec1d72057a4.bindPopup(popup_9cdfd4e8913e9a29081023819fbe3a3d)
+        ;
+
+        
+    
+    
+            marker_4c84db789756b99cc17a5ec1d72057a4.bindTooltip(
+                `<div>
+                     Flight 5 · 2013-03-01
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4c84db789756b99cc17a5ec1d72057a4.setIcon(icon_6ed193597762d7fd8ddeeb567e6e67ff);
+            
+    
+            var marker_3489b9f7d5ae31ed95621f3eb34214da = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_cc33d0f4276f0cba17d7f08e33978acb = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0a02e86ba7a2a63a741514b4f30039b3 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_1e9f6c37ddbd9914d602414a33aa51af = $(`<div id="html_1e9f6c37ddbd9914d602414a33aa51af" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 | Flight 7 · 2013-12-03 | No attempt</div>`)[0];
+                popup_0a02e86ba7a2a63a741514b4f30039b3.setContent(html_1e9f6c37ddbd9914d602414a33aa51af);
+            
+        
+
+        marker_3489b9f7d5ae31ed95621f3eb34214da.bindPopup(popup_0a02e86ba7a2a63a741514b4f30039b3)
+        ;
+
+        
+    
+    
+            marker_3489b9f7d5ae31ed95621f3eb34214da.bindTooltip(
+                `<div>
+                     Flight 7 · 2013-12-03
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3489b9f7d5ae31ed95621f3eb34214da.setIcon(icon_cc33d0f4276f0cba17d7f08e33978acb);
+            
+    
+            var marker_fddd216f271e03e3fcfe1c48933ef491 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_b26216a0a7dcb1881cab744871a29526 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_72113506288b3a3102f4c246daa5a798 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_1aa006a08c4705738c41ed138f0ad76f = $(`<div id="html_1aa006a08c4705738c41ed138f0ad76f" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 | Flight 8 · 2014-01-06 | No attempt</div>`)[0];
+                popup_72113506288b3a3102f4c246daa5a798.setContent(html_1aa006a08c4705738c41ed138f0ad76f);
+            
+        
+
+        marker_fddd216f271e03e3fcfe1c48933ef491.bindPopup(popup_72113506288b3a3102f4c246daa5a798)
+        ;
+
+        
+    
+    
+            marker_fddd216f271e03e3fcfe1c48933ef491.bindTooltip(
+                `<div>
+                     Flight 8 · 2014-01-06
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_fddd216f271e03e3fcfe1c48933ef491.setIcon(icon_b26216a0a7dcb1881cab744871a29526);
+            
+    
+            var marker_255f092a345b5b363451f8d1d93d83f3 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_c7401fdca47470a9411e9be7dad43a97 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9f7b8a9b95156b31a5aea0fac912fddb = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_86cff707f7dabe5cb201fff78b1c4f3a = $(`<div id="html_86cff707f7dabe5cb201fff78b1c4f3a" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 | Flight 9 · 2014-04-18 | Controlled (ocean)</div>`)[0];
+                popup_9f7b8a9b95156b31a5aea0fac912fddb.setContent(html_86cff707f7dabe5cb201fff78b1c4f3a);
+            
+        
+
+        marker_255f092a345b5b363451f8d1d93d83f3.bindPopup(popup_9f7b8a9b95156b31a5aea0fac912fddb)
+        ;
+
+        
+    
+    
+            marker_255f092a345b5b363451f8d1d93d83f3.bindTooltip(
+                `<div>
+                     Flight 9 · 2014-04-18
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_255f092a345b5b363451f8d1d93d83f3.setIcon(icon_c7401fdca47470a9411e9be7dad43a97);
+            
+    
+            var marker_01a0f6a45150c6d3b9c075525befcd60 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_fe1a95ba9a3a92806fc331a2c6c461e1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6dfe2e824c01111113868f07cffe6c5d = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_38b8ea74f35e62da0a79de77302633dc = $(`<div id="html_38b8ea74f35e62da0a79de77302633dc" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 | Flight 10 · 2014-07-14 | Controlled (ocean)</div>`)[0];
+                popup_6dfe2e824c01111113868f07cffe6c5d.setContent(html_38b8ea74f35e62da0a79de77302633dc);
+            
+        
+
+        marker_01a0f6a45150c6d3b9c075525befcd60.bindPopup(popup_6dfe2e824c01111113868f07cffe6c5d)
+        ;
+
+        
+    
+    
+            marker_01a0f6a45150c6d3b9c075525befcd60.bindTooltip(
+                `<div>
+                     Flight 10 · 2014-07-14
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_01a0f6a45150c6d3b9c075525befcd60.setIcon(icon_fe1a95ba9a3a92806fc331a2c6c461e1);
+            
+    
+            var marker_57046af638bc8c717e3ef8d0f417d37d = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_b81b11488a6ca51dc0401c9389c14d65 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b5dce982c43177daf0448f07dfb7c9bc = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_d99ed7e79f5c852720fe743f8c23872a = $(`<div id="html_d99ed7e79f5c852720fe743f8c23872a" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 | Flight 11 · 2014-08-05 | No attempt</div>`)[0];
+                popup_b5dce982c43177daf0448f07dfb7c9bc.setContent(html_d99ed7e79f5c852720fe743f8c23872a);
+            
+        
+
+        marker_57046af638bc8c717e3ef8d0f417d37d.bindPopup(popup_b5dce982c43177daf0448f07dfb7c9bc)
+        ;
+
+        
+    
+    
+            marker_57046af638bc8c717e3ef8d0f417d37d.bindTooltip(
+                `<div>
+                     Flight 11 · 2014-08-05
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_57046af638bc8c717e3ef8d0f417d37d.setIcon(icon_b81b11488a6ca51dc0401c9389c14d65);
+            
+    
+            var marker_40d11f8d8aee8a81fa4cfa086f85ba89 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_6e4f014a85f657f66761527f9aa3f0d5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_301690c4fd5148082ca67afda09a3914 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_943694d3ad3b4001db2e8eaf844dd73e = $(`<div id="html_943694d3ad3b4001db2e8eaf844dd73e" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 | Flight 12 · 2014-09-07 | No attempt</div>`)[0];
+                popup_301690c4fd5148082ca67afda09a3914.setContent(html_943694d3ad3b4001db2e8eaf844dd73e);
+            
+        
+
+        marker_40d11f8d8aee8a81fa4cfa086f85ba89.bindPopup(popup_301690c4fd5148082ca67afda09a3914)
+        ;
+
+        
+    
+    
+            marker_40d11f8d8aee8a81fa4cfa086f85ba89.bindTooltip(
+                `<div>
+                     Flight 12 · 2014-09-07
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_40d11f8d8aee8a81fa4cfa086f85ba89.setIcon(icon_6e4f014a85f657f66761527f9aa3f0d5);
+            
+    
+            var marker_8ddd50beeca3a2dcd99dde728fb60663 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_1831b6226371801c754a8ad7cef9135d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_dc3000bfe8b9e449fd4c9e73f273d73f = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_59cbfb04dfb7fed381a33f93e2fd80af = $(`<div id="html_59cbfb04dfb7fed381a33f93e2fd80af" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 | Flight 13 · 2014-09-21 | Uncontrolled (ocean)</div>`)[0];
+                popup_dc3000bfe8b9e449fd4c9e73f273d73f.setContent(html_59cbfb04dfb7fed381a33f93e2fd80af);
+            
+        
+
+        marker_8ddd50beeca3a2dcd99dde728fb60663.bindPopup(popup_dc3000bfe8b9e449fd4c9e73f273d73f)
+        ;
+
+        
+    
+    
+            marker_8ddd50beeca3a2dcd99dde728fb60663.bindTooltip(
+                `<div>
+                     Flight 13 · 2014-09-21
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8ddd50beeca3a2dcd99dde728fb60663.setIcon(icon_1831b6226371801c754a8ad7cef9135d);
+            
+    
+            var marker_5aa002587faaf522ca302e7df651af1e = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_35e5971abf692078852bf57416767bac = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_20e5502fd400e0b3ec91aea584d6fd01 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_d351b9c2ed2f472a111a1a59dffc746f = $(`<div id="html_d351b9c2ed2f472a111a1a59dffc746f" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 | Flight 14 · 2015-01-10 | Failure  (drone ship)</div>`)[0];
+                popup_20e5502fd400e0b3ec91aea584d6fd01.setContent(html_d351b9c2ed2f472a111a1a59dffc746f);
+            
+        
+
+        marker_5aa002587faaf522ca302e7df651af1e.bindPopup(popup_20e5502fd400e0b3ec91aea584d6fd01)
+        ;
+
+        
+    
+    
+            marker_5aa002587faaf522ca302e7df651af1e.bindTooltip(
+                `<div>
+                     Flight 14 · 2015-01-10
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5aa002587faaf522ca302e7df651af1e.setIcon(icon_35e5971abf692078852bf57416767bac);
+            
+    
+            var marker_88eaf68d97c50965fd326daf00c031ac = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_0dd6f246120d827080bc775e43fd373b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6e0b396511ccf741df75b554fd2bb519 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_60adce78be150c067e48630c90f551af = $(`<div id="html_60adce78be150c067e48630c90f551af" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 | Flight 15 · 2015-02-11 | Controlled (ocean)</div>`)[0];
+                popup_6e0b396511ccf741df75b554fd2bb519.setContent(html_60adce78be150c067e48630c90f551af);
+            
+        
+
+        marker_88eaf68d97c50965fd326daf00c031ac.bindPopup(popup_6e0b396511ccf741df75b554fd2bb519)
+        ;
+
+        
+    
+    
+            marker_88eaf68d97c50965fd326daf00c031ac.bindTooltip(
+                `<div>
+                     Flight 15 · 2015-02-11
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_88eaf68d97c50965fd326daf00c031ac.setIcon(icon_0dd6f246120d827080bc775e43fd373b);
+            
+    
+            var marker_1ba6a35045a63aed45a868cd7e419649 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_f5f408ba975a1f82ca317e7d4f4cd8d5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ad9306406a5a0d327ee6f1734d83fef0 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_c42347c99848d09c4eeed8767f846c69 = $(`<div id="html_c42347c99848d09c4eeed8767f846c69" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 | Flight 16 · 2015-03-02 | No attempt</div>`)[0];
+                popup_ad9306406a5a0d327ee6f1734d83fef0.setContent(html_c42347c99848d09c4eeed8767f846c69);
+            
+        
+
+        marker_1ba6a35045a63aed45a868cd7e419649.bindPopup(popup_ad9306406a5a0d327ee6f1734d83fef0)
+        ;
+
+        
+    
+    
+            marker_1ba6a35045a63aed45a868cd7e419649.bindTooltip(
+                `<div>
+                     Flight 16 · 2015-03-02
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1ba6a35045a63aed45a868cd7e419649.setIcon(icon_f5f408ba975a1f82ca317e7d4f4cd8d5);
+            
+    
+            var marker_7fc78002827507f969277792ae8e3bd7 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_b3a86e97e266b494356744e0a6028504 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_929ea5cc987c69dd454d0d03e75c5926 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_d5297f2e576636f3a07afbaa107693f5 = $(`<div id="html_d5297f2e576636f3a07afbaa107693f5" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 | Flight 17 · 2015-04-14 | Failure  (drone ship)</div>`)[0];
+                popup_929ea5cc987c69dd454d0d03e75c5926.setContent(html_d5297f2e576636f3a07afbaa107693f5);
+            
+        
+
+        marker_7fc78002827507f969277792ae8e3bd7.bindPopup(popup_929ea5cc987c69dd454d0d03e75c5926)
+        ;
+
+        
+    
+    
+            marker_7fc78002827507f969277792ae8e3bd7.bindTooltip(
+                `<div>
+                     Flight 17 · 2015-04-14
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_7fc78002827507f969277792ae8e3bd7.setIcon(icon_b3a86e97e266b494356744e0a6028504);
+            
+    
+            var marker_5d69f28117014cd3dbf6d897978bfcf5 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_e6e0885d6da3bf1bb280925a9e88cd2d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b81e341909d7b8f5eacbdb351f4e3428 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_410a309948e46a8e267408713ae6078f = $(`<div id="html_410a309948e46a8e267408713ae6078f" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 | Flight 18 · 2015-04-27 | No attempt</div>`)[0];
+                popup_b81e341909d7b8f5eacbdb351f4e3428.setContent(html_410a309948e46a8e267408713ae6078f);
+            
+        
+
+        marker_5d69f28117014cd3dbf6d897978bfcf5.bindPopup(popup_b81e341909d7b8f5eacbdb351f4e3428)
+        ;
+
+        
+    
+    
+            marker_5d69f28117014cd3dbf6d897978bfcf5.bindTooltip(
+                `<div>
+                     Flight 18 · 2015-04-27
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5d69f28117014cd3dbf6d897978bfcf5.setIcon(icon_e6e0885d6da3bf1bb280925a9e88cd2d);
+            
+    
+            var marker_a966ce03420f9c5c105dd45e33e7c947 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_8d3c5cbb89792fdac9fcffbaa6b8654e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ok",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3b64d5af317a2b03da2db128a791d204 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_790dbe23717a58edaa961ac45d4b07e9 = $(`<div id="html_790dbe23717a58edaa961ac45d4b07e9" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 | Flight 19 · 2015-06-28 | Precluded  (drone ship)</div>`)[0];
+                popup_3b64d5af317a2b03da2db128a791d204.setContent(html_790dbe23717a58edaa961ac45d4b07e9);
+            
+        
+
+        marker_a966ce03420f9c5c105dd45e33e7c947.bindPopup(popup_3b64d5af317a2b03da2db128a791d204)
+        ;
+
+        
+    
+    
+            marker_a966ce03420f9c5c105dd45e33e7c947.bindTooltip(
+                `<div>
+                     Flight 19 · 2015-06-28
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a966ce03420f9c5c105dd45e33e7c947.setIcon(icon_8d3c5cbb89792fdac9fcffbaa6b8654e);
+            
+    
+            var marker_afc51c9af17b7b79168f8cd805aabf1e = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_20bd6d387a00a7315bc7f891fdbad7ce = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ok",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0724ee8b50a740ca49723c85fc133ac2 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_fa0bc73f9e044aa8acdb688165fbdc3f = $(`<div id="html_fa0bc73f9e044aa8acdb688165fbdc3f" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 | Flight 20 · 2015-12-22 | Success  (ground pad)</div>`)[0];
+                popup_0724ee8b50a740ca49723c85fc133ac2.setContent(html_fa0bc73f9e044aa8acdb688165fbdc3f);
+            
+        
+
+        marker_afc51c9af17b7b79168f8cd805aabf1e.bindPopup(popup_0724ee8b50a740ca49723c85fc133ac2)
+        ;
+
+        
+    
+    
+            marker_afc51c9af17b7b79168f8cd805aabf1e.bindTooltip(
+                `<div>
+                     Flight 20 · 2015-12-22
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_afc51c9af17b7b79168f8cd805aabf1e.setIcon(icon_20bd6d387a00a7315bc7f891fdbad7ce);
+            
+    
+            var marker_07fb0f5e8f5a734352560ce7cad09602 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_e18af4df76933417b1fffc6934814604 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_801ed120d17db6fa330a9d69e3902b0e = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_a40786aaa3f930604b05e30007bd8bb3 = $(`<div id="html_a40786aaa3f930604b05e30007bd8bb3" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 | Flight 22 · 2016-03-04 | Failure (drone ship)</div>`)[0];
+                popup_801ed120d17db6fa330a9d69e3902b0e.setContent(html_a40786aaa3f930604b05e30007bd8bb3);
+            
+        
+
+        marker_07fb0f5e8f5a734352560ce7cad09602.bindPopup(popup_801ed120d17db6fa330a9d69e3902b0e)
+        ;
+
+        
+    
+    
+            marker_07fb0f5e8f5a734352560ce7cad09602.bindTooltip(
+                `<div>
+                     Flight 22 · 2016-03-04
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_07fb0f5e8f5a734352560ce7cad09602.setIcon(icon_e18af4df76933417b1fffc6934814604);
+            
+    
+            var marker_bd16c396f2433a96169937040650e90b = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_784a03a2b91fdae6505274034ed10673 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ok",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6681e2bdce2e129a8176a5ba91cb3973 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_68a9ee50b767c5b9d77a58df60add650 = $(`<div id="html_68a9ee50b767c5b9d77a58df60add650" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 | Flight 23 · 2016-04-08 | Success  (drone ship)</div>`)[0];
+                popup_6681e2bdce2e129a8176a5ba91cb3973.setContent(html_68a9ee50b767c5b9d77a58df60add650);
+            
+        
+
+        marker_bd16c396f2433a96169937040650e90b.bindPopup(popup_6681e2bdce2e129a8176a5ba91cb3973)
+        ;
+
+        
+    
+    
+            marker_bd16c396f2433a96169937040650e90b.bindTooltip(
+                `<div>
+                     Flight 23 · 2016-04-08
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_bd16c396f2433a96169937040650e90b.setIcon(icon_784a03a2b91fdae6505274034ed10673);
+            
+    
+            var marker_e49913b82ec849b44b458a41729206b0 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_e63a17233c07942971b8e5f01310907e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ok",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ef0c7429e423388cf4a0f7a7860b9a7f = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_8643d8199d1046837e16a486feaf0009 = $(`<div id="html_8643d8199d1046837e16a486feaf0009" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 | Flight 24 · 2016-05-06 | Success (drone ship)</div>`)[0];
+                popup_ef0c7429e423388cf4a0f7a7860b9a7f.setContent(html_8643d8199d1046837e16a486feaf0009);
+            
+        
+
+        marker_e49913b82ec849b44b458a41729206b0.bindPopup(popup_ef0c7429e423388cf4a0f7a7860b9a7f)
+        ;
+
+        
+    
+    
+            marker_e49913b82ec849b44b458a41729206b0.bindTooltip(
+                `<div>
+                     Flight 24 · 2016-05-06
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e49913b82ec849b44b458a41729206b0.setIcon(icon_e63a17233c07942971b8e5f01310907e);
+            
+    
+            var marker_97dc5ffcd12defeac053cc3b9c1df4b9 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_5eb258fed65dd7bed321d043c9ab581a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ok",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e28bc392589c8ce0626aecdfaf259ba8 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_5b23aa690a3d849c8c4cebdb7e80d264 = $(`<div id="html_5b23aa690a3d849c8c4cebdb7e80d264" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 | Flight 25 · 2016-05-27 | Success  (drone ship)</div>`)[0];
+                popup_e28bc392589c8ce0626aecdfaf259ba8.setContent(html_5b23aa690a3d849c8c4cebdb7e80d264);
+            
+        
+
+        marker_97dc5ffcd12defeac053cc3b9c1df4b9.bindPopup(popup_e28bc392589c8ce0626aecdfaf259ba8)
+        ;
+
+        
+    
+    
+            marker_97dc5ffcd12defeac053cc3b9c1df4b9.bindTooltip(
+                `<div>
+                     Flight 25 · 2016-05-27
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_97dc5ffcd12defeac053cc3b9c1df4b9.setIcon(icon_5eb258fed65dd7bed321d043c9ab581a);
+            
+    
+            var marker_10305e6e313f8b294eb79f44a199f4b5 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_a254d5ec2ad6a609f7df0f7b85c33d82 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fd9d62e03c69585032e2f5545b65ad63 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_ad4a6d0b882bea3943ff35e8cc571c01 = $(`<div id="html_ad4a6d0b882bea3943ff35e8cc571c01" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 | Flight 26 · 2016-06-15 | Failure  (drone ship)</div>`)[0];
+                popup_fd9d62e03c69585032e2f5545b65ad63.setContent(html_ad4a6d0b882bea3943ff35e8cc571c01);
+            
+        
+
+        marker_10305e6e313f8b294eb79f44a199f4b5.bindPopup(popup_fd9d62e03c69585032e2f5545b65ad63)
+        ;
+
+        
+    
+    
+            marker_10305e6e313f8b294eb79f44a199f4b5.bindTooltip(
+                `<div>
+                     Flight 26 · 2016-06-15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_10305e6e313f8b294eb79f44a199f4b5.setIcon(icon_a254d5ec2ad6a609f7df0f7b85c33d82);
+            
+    
+            var marker_c6a9c8e2199084a52edd376b4f8af9e3 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_3a93486de9ca8ce154c220a3ace30914 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ok",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9f5fd0ce89904ceb18966ce82108e643 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_cf09521a955fe36569efd940a33b8a26 = $(`<div id="html_cf09521a955fe36569efd940a33b8a26" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 | Flight 27 · 2016-07-18 | Success (ground pad)</div>`)[0];
+                popup_9f5fd0ce89904ceb18966ce82108e643.setContent(html_cf09521a955fe36569efd940a33b8a26);
+            
+        
+
+        marker_c6a9c8e2199084a52edd376b4f8af9e3.bindPopup(popup_9f5fd0ce89904ceb18966ce82108e643)
+        ;
+
+        
+    
+    
+            marker_c6a9c8e2199084a52edd376b4f8af9e3.bindTooltip(
+                `<div>
+                     Flight 27 · 2016-07-18
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c6a9c8e2199084a52edd376b4f8af9e3.setIcon(icon_3a93486de9ca8ce154c220a3ace30914);
+            
+    
+            var marker_33fd9abe65c00eb96bf5cbaf2e44a3ea = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_0b87141558abe99198563bdb5ec270b8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ok",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_586554ea0e09289017d3208fcf67cab9 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_93ae2fb18c07704255c2a5b241879535 = $(`<div id="html_93ae2fb18c07704255c2a5b241879535" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 | Flight 28 · 2016-08-14 | Success (drone ship)</div>`)[0];
+                popup_586554ea0e09289017d3208fcf67cab9.setContent(html_93ae2fb18c07704255c2a5b241879535);
+            
+        
+
+        marker_33fd9abe65c00eb96bf5cbaf2e44a3ea.bindPopup(popup_586554ea0e09289017d3208fcf67cab9)
+        ;
+
+        
+    
+    
+            marker_33fd9abe65c00eb96bf5cbaf2e44a3ea.bindTooltip(
+                `<div>
+                     Flight 28 · 2016-08-14
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_33fd9abe65c00eb96bf5cbaf2e44a3ea.setIcon(icon_0b87141558abe99198563bdb5ec270b8);
+            
+    
+            var marker_6ee8add491b5d7d296a35c5d5a66d850 = L.marker(
+                [34.63283416, -120.6107455],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_0e9bae59fafe85a2d80e99cecc4cf124 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_eeff571f4b119f66365fe2d82b32641f = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_ec29c4a8512a69325f5c8d20f9e6b583 = $(`<div id="html_ec29c4a8512a69325f5c8d20f9e6b583" style="width: 100.0%; height: 100.0%;">VAFB SLC-4E | Flight 6 · 2013-09-29 | Uncontrolled (ocean)</div>`)[0];
+                popup_eeff571f4b119f66365fe2d82b32641f.setContent(html_ec29c4a8512a69325f5c8d20f9e6b583);
+            
+        
+
+        marker_6ee8add491b5d7d296a35c5d5a66d850.bindPopup(popup_eeff571f4b119f66365fe2d82b32641f)
+        ;
+
+        
+    
+    
+            marker_6ee8add491b5d7d296a35c5d5a66d850.bindTooltip(
+                `<div>
+                     Flight 6 · 2013-09-29
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6ee8add491b5d7d296a35c5d5a66d850.setIcon(icon_0e9bae59fafe85a2d80e99cecc4cf124);
+            
+    
+            var marker_982ad77812241a5c960f14f8a2fb6baf = L.marker(
+                [34.63283416, -120.6107455],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_67a7f4dabc3d9575b32c895a0205fe90 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_08e6947a322cd9f8f1388667e16a5341 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_a75d6e3525d92a13254fa6ee18221a46 = $(`<div id="html_a75d6e3525d92a13254fa6ee18221a46" style="width: 100.0%; height: 100.0%;">VAFB SLC-4E | Flight 21 · 2016-01-17 | Failure (drone ship)</div>`)[0];
+                popup_08e6947a322cd9f8f1388667e16a5341.setContent(html_a75d6e3525d92a13254fa6ee18221a46);
+            
+        
+
+        marker_982ad77812241a5c960f14f8a2fb6baf.bindPopup(popup_08e6947a322cd9f8f1388667e16a5341)
+        ;
+
+        
+    
+    
+            marker_982ad77812241a5c960f14f8a2fb6baf.bindTooltip(
+                `<div>
+                     Flight 21 · 2016-01-17
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_982ad77812241a5c960f14f8a2fb6baf.setIcon(icon_67a7f4dabc3d9575b32c895a0205fe90);
+            
+    
+            var marker_249bd4c69f84010e0bbd09b820242123 = L.marker(
+                [34.63283416, -120.6107455],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_c854886b49f058b50416dcb9682c6b10 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ok",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9b4ce4bc9e293caf6f645cec9a22e2b9 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_95d536159c2a75916c282cbc7741d8e2 = $(`<div id="html_95d536159c2a75916c282cbc7741d8e2" style="width: 100.0%; height: 100.0%;">VAFB SLC-4E | Flight 29 · 2017-01-14 | Success  (drone ship)</div>`)[0];
+                popup_9b4ce4bc9e293caf6f645cec9a22e2b9.setContent(html_95d536159c2a75916c282cbc7741d8e2);
+            
+        
+
+        marker_249bd4c69f84010e0bbd09b820242123.bindPopup(popup_9b4ce4bc9e293caf6f645cec9a22e2b9)
+        ;
+
+        
+    
+    
+            marker_249bd4c69f84010e0bbd09b820242123.bindTooltip(
+                `<div>
+                     Flight 29 · 2017-01-14
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_249bd4c69f84010e0bbd09b820242123.setIcon(icon_c854886b49f058b50416dcb9682c6b10);
+            
+    
+            var marker_1be3a6ef37ec7f881161d4348df30486 = L.marker(
+                [34.63283416, -120.6107455],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_2f58e63e888b5f887e66140cd0f30065 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ok",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_bf9c5491f48ea76d169085e88d15a2c5 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_16011b06991c4e17ea83a8894982387b = $(`<div id="html_16011b06991c4e17ea83a8894982387b" style="width: 100.0%; height: 100.0%;">VAFB SLC-4E | Flight 37 · 2017-06-25 | Success (drone ship)</div>`)[0];
+                popup_bf9c5491f48ea76d169085e88d15a2c5.setContent(html_16011b06991c4e17ea83a8894982387b);
+            
+        
+
+        marker_1be3a6ef37ec7f881161d4348df30486.bindPopup(popup_bf9c5491f48ea76d169085e88d15a2c5)
+        ;
+
+        
+    
+    
+            marker_1be3a6ef37ec7f881161d4348df30486.bindTooltip(
+                `<div>
+                     Flight 37 · 2017-06-25
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1be3a6ef37ec7f881161d4348df30486.setIcon(icon_2f58e63e888b5f887e66140cd0f30065);
+            
+    
+            var marker_1bbb10ab986af9921671fff0e8ecc30c = L.marker(
+                [34.63283416, -120.6107455],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_d97a4344065d55759ddeae4193e0c313 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ok",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_cf974615aee04649641d442835e34c1b = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_0c2fbb1053ed862271326208775b2f38 = $(`<div id="html_0c2fbb1053ed862271326208775b2f38" style="width: 100.0%; height: 100.0%;">VAFB SLC-4E | Flight 40 · 2017-08-24 | Success (drone ship)</div>`)[0];
+                popup_cf974615aee04649641d442835e34c1b.setContent(html_0c2fbb1053ed862271326208775b2f38);
+            
+        
+
+        marker_1bbb10ab986af9921671fff0e8ecc30c.bindPopup(popup_cf974615aee04649641d442835e34c1b)
+        ;
+
+        
+    
+    
+            marker_1bbb10ab986af9921671fff0e8ecc30c.bindTooltip(
+                `<div>
+                     Flight 40 · 2017-08-24
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1bbb10ab986af9921671fff0e8ecc30c.setIcon(icon_d97a4344065d55759ddeae4193e0c313);
+            
+    
+            var marker_93c724ced8befda244fa348cd0b6d7cd = L.marker(
+                [34.63283416, -120.6107455],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_c42646e93bb7a6e8bb0d0a5cf845c45b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ok",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e7c4591d3935266c45dc054b6f566ac5 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_6e27c96922470ecadb88c08c3e3dbd41 = $(`<div id="html_6e27c96922470ecadb88c08c3e3dbd41" style="width: 100.0%; height: 100.0%;">VAFB SLC-4E | Flight 42 · 2017-10-09 | Success (drone ship)</div>`)[0];
+                popup_e7c4591d3935266c45dc054b6f566ac5.setContent(html_6e27c96922470ecadb88c08c3e3dbd41);
+            
+        
+
+        marker_93c724ced8befda244fa348cd0b6d7cd.bindPopup(popup_e7c4591d3935266c45dc054b6f566ac5)
+        ;
+
+        
+    
+    
+            marker_93c724ced8befda244fa348cd0b6d7cd.bindTooltip(
+                `<div>
+                     Flight 42 · 2017-10-09
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_93c724ced8befda244fa348cd0b6d7cd.setIcon(icon_c42646e93bb7a6e8bb0d0a5cf845c45b);
+            
+    
+            var marker_9be608a291eb7fc80dee2f7d60f5e0d1 = L.marker(
+                [34.63283416, -120.6107455],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_6bee73f07f0bef52e84ab4c960525d65 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_edac6b0eb0604c40e456bd682c3a6f75 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_4ee3c635e70996f08b36f6d952e84ac2 = $(`<div id="html_4ee3c635e70996f08b36f6d952e84ac2" style="width: 100.0%; height: 100.0%;">VAFB SLC-4E | Flight 46 · 2017-12-23 | Controlled (ocean)</div>`)[0];
+                popup_edac6b0eb0604c40e456bd682c3a6f75.setContent(html_4ee3c635e70996f08b36f6d952e84ac2);
+            
+        
+
+        marker_9be608a291eb7fc80dee2f7d60f5e0d1.bindPopup(popup_edac6b0eb0604c40e456bd682c3a6f75)
+        ;
+
+        
+    
+    
+            marker_9be608a291eb7fc80dee2f7d60f5e0d1.bindTooltip(
+                `<div>
+                     Flight 46 · 2017-12-23
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9be608a291eb7fc80dee2f7d60f5e0d1.setIcon(icon_6bee73f07f0bef52e84ab4c960525d65);
+            
+    
+            var marker_6b75c8bb979e41c2df6c7abf0d48d07b = L.marker(
+                [34.63283416, -120.6107455],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_b6b672a577a76d8fc7a9e30071ea056d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3b2f78bf2aa45b1ec474fa07bbc2e385 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_ae68460eb502fb7ee47f42413dbf4099 = $(`<div id="html_ae68460eb502fb7ee47f42413dbf4099" style="width: 100.0%; height: 100.0%;">VAFB SLC-4E | Flight 49 · 2018-02-22 | No attempt</div>`)[0];
+                popup_3b2f78bf2aa45b1ec474fa07bbc2e385.setContent(html_ae68460eb502fb7ee47f42413dbf4099);
+            
+        
+
+        marker_6b75c8bb979e41c2df6c7abf0d48d07b.bindPopup(popup_3b2f78bf2aa45b1ec474fa07bbc2e385)
+        ;
+
+        
+    
+    
+            marker_6b75c8bb979e41c2df6c7abf0d48d07b.bindTooltip(
+                `<div>
+                     Flight 49 · 2018-02-22
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6b75c8bb979e41c2df6c7abf0d48d07b.setIcon(icon_b6b672a577a76d8fc7a9e30071ea056d);
+            
+    
+            var marker_4d0d66457ebb1bc20bbd924bf935ffc6 = L.marker(
+                [34.63283416, -120.6107455],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_750f4954e478e8bdf4d4a116be328b31 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c78ea8375b3ade9d41031ca1ff64d8cf = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_de09ebbd92a437592c4530b0d67ae587 = $(`<div id="html_de09ebbd92a437592c4530b0d67ae587" style="width: 100.0%; height: 100.0%;">VAFB SLC-4E | Flight 51 · 2018-03-30 | No attempt</div>`)[0];
+                popup_c78ea8375b3ade9d41031ca1ff64d8cf.setContent(html_de09ebbd92a437592c4530b0d67ae587);
+            
+        
+
+        marker_4d0d66457ebb1bc20bbd924bf935ffc6.bindPopup(popup_c78ea8375b3ade9d41031ca1ff64d8cf)
+        ;
+
+        
+    
+    
+            marker_4d0d66457ebb1bc20bbd924bf935ffc6.bindTooltip(
+                `<div>
+                     Flight 51 · 2018-03-30
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4d0d66457ebb1bc20bbd924bf935ffc6.setIcon(icon_750f4954e478e8bdf4d4a116be328b31);
+            
+    
+            var marker_732e6b1ad751b48cd243ac33e42a6a72 = L.marker(
+                [34.63283416, -120.6107455],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_f801050b1b28dafb982d6f014fdcc2e8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c6c8416a4ee3a1ee3e07a8b031a14bdd = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_4aadaae0f2ec89be41faa23dc955b8ec = $(`<div id="html_4aadaae0f2ec89be41faa23dc955b8ec" style="width: 100.0%; height: 100.0%;">VAFB SLC-4E | Flight 55 · 2018-05-22 | No attempt</div>`)[0];
+                popup_c6c8416a4ee3a1ee3e07a8b031a14bdd.setContent(html_4aadaae0f2ec89be41faa23dc955b8ec);
+            
+        
+
+        marker_732e6b1ad751b48cd243ac33e42a6a72.bindPopup(popup_c6c8416a4ee3a1ee3e07a8b031a14bdd)
+        ;
+
+        
+    
+    
+            marker_732e6b1ad751b48cd243ac33e42a6a72.bindTooltip(
+                `<div>
+                     Flight 55 · 2018-05-22
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_732e6b1ad751b48cd243ac33e42a6a72.setIcon(icon_f801050b1b28dafb982d6f014fdcc2e8);
+            
+    
+            var marker_b073de7416aac396271fbc77b6fe2f80 = L.marker(
+                [28.57325457, -80.64689529],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_89b1e356594539873f70ea88cdcfdd2b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ok",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_87e8ea061a4d88f842ab303a444696a2 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_f063c5cf0951da2ac6a1e0a79053613d = $(`<div id="html_f063c5cf0951da2ac6a1e0a79053613d" style="width: 100.0%; height: 100.0%;">KSC LC-39A | Flight 30 · 2017-02-19 | Success (ground pad)</div>`)[0];
+                popup_87e8ea061a4d88f842ab303a444696a2.setContent(html_f063c5cf0951da2ac6a1e0a79053613d);
+            
+        
+
+        marker_b073de7416aac396271fbc77b6fe2f80.bindPopup(popup_87e8ea061a4d88f842ab303a444696a2)
+        ;
+
+        
+    
+    
+            marker_b073de7416aac396271fbc77b6fe2f80.bindTooltip(
+                `<div>
+                     Flight 30 · 2017-02-19
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b073de7416aac396271fbc77b6fe2f80.setIcon(icon_89b1e356594539873f70ea88cdcfdd2b);
+            
+    
+            var marker_57699ec3540a35fbcc25c1708672225e = L.marker(
+                [28.57325457, -80.64689529],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_8bd20d08dd23a7332234db40c4c6fb46 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_af5fc204e793a7b909031964556ed5a7 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_2f52b31aa00dd6ef80a4dbba04c8c76f = $(`<div id="html_2f52b31aa00dd6ef80a4dbba04c8c76f" style="width: 100.0%; height: 100.0%;">KSC LC-39A | Flight 31 · 2017-03-16 | No attempt</div>`)[0];
+                popup_af5fc204e793a7b909031964556ed5a7.setContent(html_2f52b31aa00dd6ef80a4dbba04c8c76f);
+            
+        
+
+        marker_57699ec3540a35fbcc25c1708672225e.bindPopup(popup_af5fc204e793a7b909031964556ed5a7)
+        ;
+
+        
+    
+    
+            marker_57699ec3540a35fbcc25c1708672225e.bindTooltip(
+                `<div>
+                     Flight 31 · 2017-03-16
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_57699ec3540a35fbcc25c1708672225e.setIcon(icon_8bd20d08dd23a7332234db40c4c6fb46);
+            
+    
+            var marker_7ff6a8d7b7bd94d6ceadd6b534a162f3 = L.marker(
+                [28.57325457, -80.64689529],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_6ffe62ab6701a8dc226479d4b4c2a804 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ok",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_790ff9a5fe355d1541366b92350e72a3 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_7dea9b1655e51739865ef36b0ba57c3f = $(`<div id="html_7dea9b1655e51739865ef36b0ba57c3f" style="width: 100.0%; height: 100.0%;">KSC LC-39A | Flight 32 · 2017-03-30 | Success (drone ship)</div>`)[0];
+                popup_790ff9a5fe355d1541366b92350e72a3.setContent(html_7dea9b1655e51739865ef36b0ba57c3f);
+            
+        
+
+        marker_7ff6a8d7b7bd94d6ceadd6b534a162f3.bindPopup(popup_790ff9a5fe355d1541366b92350e72a3)
+        ;
+
+        
+    
+    
+            marker_7ff6a8d7b7bd94d6ceadd6b534a162f3.bindTooltip(
+                `<div>
+                     Flight 32 · 2017-03-30
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_7ff6a8d7b7bd94d6ceadd6b534a162f3.setIcon(icon_6ffe62ab6701a8dc226479d4b4c2a804);
+            
+    
+            var marker_dd791fb1a5642552cdb9ec3c1e7f7051 = L.marker(
+                [28.57325457, -80.64689529],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_3eac9e7c7c8f9a6ef864ef08df5ea811 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ok",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_08dac8be4e4fdfe9d6ca4e706a020dab = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_9774f2a79fda81d224646d0614908091 = $(`<div id="html_9774f2a79fda81d224646d0614908091" style="width: 100.0%; height: 100.0%;">KSC LC-39A | Flight 33 · 2017-05-01 | Success (ground pad)</div>`)[0];
+                popup_08dac8be4e4fdfe9d6ca4e706a020dab.setContent(html_9774f2a79fda81d224646d0614908091);
+            
+        
+
+        marker_dd791fb1a5642552cdb9ec3c1e7f7051.bindPopup(popup_08dac8be4e4fdfe9d6ca4e706a020dab)
+        ;
+
+        
+    
+    
+            marker_dd791fb1a5642552cdb9ec3c1e7f7051.bindTooltip(
+                `<div>
+                     Flight 33 · 2017-05-01
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_dd791fb1a5642552cdb9ec3c1e7f7051.setIcon(icon_3eac9e7c7c8f9a6ef864ef08df5ea811);
+            
+    
+            var marker_bde54231dfc57b60a973df1683a97628 = L.marker(
+                [28.57325457, -80.64689529],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_cd2147f6357822140c431b4541076db7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6a981af5f3e68a0afc7374f6147f8c6a = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_47221e782e6eefbb4cf718213bfcb483 = $(`<div id="html_47221e782e6eefbb4cf718213bfcb483" style="width: 100.0%; height: 100.0%;">KSC LC-39A | Flight 34 · 2017-05-15 | No attempt</div>`)[0];
+                popup_6a981af5f3e68a0afc7374f6147f8c6a.setContent(html_47221e782e6eefbb4cf718213bfcb483);
+            
+        
+
+        marker_bde54231dfc57b60a973df1683a97628.bindPopup(popup_6a981af5f3e68a0afc7374f6147f8c6a)
+        ;
+
+        
+    
+    
+            marker_bde54231dfc57b60a973df1683a97628.bindTooltip(
+                `<div>
+                     Flight 34 · 2017-05-15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_bde54231dfc57b60a973df1683a97628.setIcon(icon_cd2147f6357822140c431b4541076db7);
+            
+    
+            var marker_48770715de69fd657ba3c65ac913ea60 = L.marker(
+                [28.57325457, -80.64689529],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_9aa3363930b0d37e1c4c27edc2d4f9fe = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ok",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_93336ce640d83382647665b967a4860c = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_b3246041ec8b426519adf2e03e3355f7 = $(`<div id="html_b3246041ec8b426519adf2e03e3355f7" style="width: 100.0%; height: 100.0%;">KSC LC-39A | Flight 35 · 2017-06-03 | Success (ground pad)</div>`)[0];
+                popup_93336ce640d83382647665b967a4860c.setContent(html_b3246041ec8b426519adf2e03e3355f7);
+            
+        
+
+        marker_48770715de69fd657ba3c65ac913ea60.bindPopup(popup_93336ce640d83382647665b967a4860c)
+        ;
+
+        
+    
+    
+            marker_48770715de69fd657ba3c65ac913ea60.bindTooltip(
+                `<div>
+                     Flight 35 · 2017-06-03
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_48770715de69fd657ba3c65ac913ea60.setIcon(icon_9aa3363930b0d37e1c4c27edc2d4f9fe);
+            
+    
+            var marker_5a836adcedb0c77eab2f8c49b9b92c5d = L.marker(
+                [28.57325457, -80.64689529],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_238dca7eab073fb6f7d86bf2a14bdd1a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ok",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8eade463b7246af769d5f624de8585b6 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_9d198c6cd918618bdc9eded8f82aa844 = $(`<div id="html_9d198c6cd918618bdc9eded8f82aa844" style="width: 100.0%; height: 100.0%;">KSC LC-39A | Flight 36 · 2017-06-23 | Success (drone ship)</div>`)[0];
+                popup_8eade463b7246af769d5f624de8585b6.setContent(html_9d198c6cd918618bdc9eded8f82aa844);
+            
+        
+
+        marker_5a836adcedb0c77eab2f8c49b9b92c5d.bindPopup(popup_8eade463b7246af769d5f624de8585b6)
+        ;
+
+        
+    
+    
+            marker_5a836adcedb0c77eab2f8c49b9b92c5d.bindTooltip(
+                `<div>
+                     Flight 36 · 2017-06-23
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5a836adcedb0c77eab2f8c49b9b92c5d.setIcon(icon_238dca7eab073fb6f7d86bf2a14bdd1a);
+            
+    
+            var marker_6c8c54065a75510e8d92696500715406 = L.marker(
+                [28.57325457, -80.64689529],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_0ba490a0f41e17ebde2ae05675c118ac = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7c7ed45c4d93d5266df60724d6dcf4c2 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_325c802110c0ec6a6175269b20bd6433 = $(`<div id="html_325c802110c0ec6a6175269b20bd6433" style="width: 100.0%; height: 100.0%;">KSC LC-39A | Flight 38 · 2017-07-05 | No attempt</div>`)[0];
+                popup_7c7ed45c4d93d5266df60724d6dcf4c2.setContent(html_325c802110c0ec6a6175269b20bd6433);
+            
+        
+
+        marker_6c8c54065a75510e8d92696500715406.bindPopup(popup_7c7ed45c4d93d5266df60724d6dcf4c2)
+        ;
+
+        
+    
+    
+            marker_6c8c54065a75510e8d92696500715406.bindTooltip(
+                `<div>
+                     Flight 38 · 2017-07-05
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6c8c54065a75510e8d92696500715406.setIcon(icon_0ba490a0f41e17ebde2ae05675c118ac);
+            
+    
+            var marker_906db1a294277f25b1515c2ddb10bc47 = L.marker(
+                [28.57325457, -80.64689529],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_4c0be0794c9be1e223a5a485413807e0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ok",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_aa34563ac8c36ee65fc155325fa43613 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_95457347d5496f1ce809078a4b46a894 = $(`<div id="html_95457347d5496f1ce809078a4b46a894" style="width: 100.0%; height: 100.0%;">KSC LC-39A | Flight 39 · 2017-08-14 | Success (ground pad)</div>`)[0];
+                popup_aa34563ac8c36ee65fc155325fa43613.setContent(html_95457347d5496f1ce809078a4b46a894);
+            
+        
+
+        marker_906db1a294277f25b1515c2ddb10bc47.bindPopup(popup_aa34563ac8c36ee65fc155325fa43613)
+        ;
+
+        
+    
+    
+            marker_906db1a294277f25b1515c2ddb10bc47.bindTooltip(
+                `<div>
+                     Flight 39 · 2017-08-14
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_906db1a294277f25b1515c2ddb10bc47.setIcon(icon_4c0be0794c9be1e223a5a485413807e0);
+            
+    
+            var marker_af9cffd4f89ea692830595f95c2ec2a0 = L.marker(
+                [28.57325457, -80.64689529],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_1deddd639bb464bf7100533e05010785 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ok",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ebfd4d902919773e83b6eb0cbf159943 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_ced06cba4616b59ccc1c22c2e65bce7c = $(`<div id="html_ced06cba4616b59ccc1c22c2e65bce7c" style="width: 100.0%; height: 100.0%;">KSC LC-39A | Flight 41 · 2017-09-07 | Success (ground pad)</div>`)[0];
+                popup_ebfd4d902919773e83b6eb0cbf159943.setContent(html_ced06cba4616b59ccc1c22c2e65bce7c);
+            
+        
+
+        marker_af9cffd4f89ea692830595f95c2ec2a0.bindPopup(popup_ebfd4d902919773e83b6eb0cbf159943)
+        ;
+
+        
+    
+    
+            marker_af9cffd4f89ea692830595f95c2ec2a0.bindTooltip(
+                `<div>
+                     Flight 41 · 2017-09-07
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_af9cffd4f89ea692830595f95c2ec2a0.setIcon(icon_1deddd639bb464bf7100533e05010785);
+            
+    
+            var marker_3a9dd9fc91481e261ad0cb11f248a501 = L.marker(
+                [28.57325457, -80.64689529],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_4e99a12537c8e6030882c0c9e09ede4a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ok",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9785197f5fa64831c7acfa37c9957688 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_cb9ea157de7f6497b4cca71300bed289 = $(`<div id="html_cb9ea157de7f6497b4cca71300bed289" style="width: 100.0%; height: 100.0%;">KSC LC-39A | Flight 43 · 2017-10-11 | Success (drone ship)</div>`)[0];
+                popup_9785197f5fa64831c7acfa37c9957688.setContent(html_cb9ea157de7f6497b4cca71300bed289);
+            
+        
+
+        marker_3a9dd9fc91481e261ad0cb11f248a501.bindPopup(popup_9785197f5fa64831c7acfa37c9957688)
+        ;
+
+        
+    
+    
+            marker_3a9dd9fc91481e261ad0cb11f248a501.bindTooltip(
+                `<div>
+                     Flight 43 · 2017-10-11
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3a9dd9fc91481e261ad0cb11f248a501.setIcon(icon_4e99a12537c8e6030882c0c9e09ede4a);
+            
+    
+            var marker_d38e73815cf13feace853722bbdc7c04 = L.marker(
+                [28.57325457, -80.64689529],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_42650747c1b4876e5b8e4ff271fa3c98 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ok",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_473fb30ce709be71e43942ef46b2d4f3 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_87c19ec77f1090fe640cee4131bb3e3d = $(`<div id="html_87c19ec77f1090fe640cee4131bb3e3d" style="width: 100.0%; height: 100.0%;">KSC LC-39A | Flight 44 · 2017-10-30 | Success (drone ship)</div>`)[0];
+                popup_473fb30ce709be71e43942ef46b2d4f3.setContent(html_87c19ec77f1090fe640cee4131bb3e3d);
+            
+        
+
+        marker_d38e73815cf13feace853722bbdc7c04.bindPopup(popup_473fb30ce709be71e43942ef46b2d4f3)
+        ;
+
+        
+    
+    
+            marker_d38e73815cf13feace853722bbdc7c04.bindTooltip(
+                `<div>
+                     Flight 44 · 2017-10-30
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d38e73815cf13feace853722bbdc7c04.setIcon(icon_42650747c1b4876e5b8e4ff271fa3c98);
+            
+    
+            var marker_591e0875b181f0da178e04a76b8bf228 = L.marker(
+                [28.57325457, -80.64689529],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_8baf53b5c31f04a9e6273323f2d99b6c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ok",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0cbba8a6a672d6f8a3b2c53fe7273ba0 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_d706cb3d8897c7b38b2a5cb5f331ed31 = $(`<div id="html_d706cb3d8897c7b38b2a5cb5f331ed31" style="width: 100.0%; height: 100.0%;">KSC LC-39A | Flight 54 · 2018-05-11 | Success (drone ship)</div>`)[0];
+                popup_0cbba8a6a672d6f8a3b2c53fe7273ba0.setContent(html_d706cb3d8897c7b38b2a5cb5f331ed31);
+            
+        
+
+        marker_591e0875b181f0da178e04a76b8bf228.bindPopup(popup_0cbba8a6a672d6f8a3b2c53fe7273ba0)
+        ;
+
+        
+    
+    
+            marker_591e0875b181f0da178e04a76b8bf228.bindTooltip(
+                `<div>
+                     Flight 54 · 2018-05-11
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_591e0875b181f0da178e04a76b8bf228.setIcon(icon_8baf53b5c31f04a9e6273323f2d99b6c);
+            
+    
+            var marker_fdf8163f0baa9ab978ca3063c1304cf1 = L.marker(
+                [28.56319718, -80.57682003],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_964356265223123b869588aba7a697da = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ok",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3fe067f61bda4dd8a4cf45e7a5b6912a = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_deedc52244e2a839e397b9e6c9e94673 = $(`<div id="html_deedc52244e2a839e397b9e6c9e94673" style="width: 100.0%; height: 100.0%;">CCAFS SLC-40 | Flight 45 · 2017-12-15 | Success (ground pad)</div>`)[0];
+                popup_3fe067f61bda4dd8a4cf45e7a5b6912a.setContent(html_deedc52244e2a839e397b9e6c9e94673);
+            
+        
+
+        marker_fdf8163f0baa9ab978ca3063c1304cf1.bindPopup(popup_3fe067f61bda4dd8a4cf45e7a5b6912a)
+        ;
+
+        
+    
+    
+            marker_fdf8163f0baa9ab978ca3063c1304cf1.bindTooltip(
+                `<div>
+                     Flight 45 · 2017-12-15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_fdf8163f0baa9ab978ca3063c1304cf1.setIcon(icon_964356265223123b869588aba7a697da);
+            
+    
+            var marker_87505ba0bf92ca7623a0c2dc5579fa93 = L.marker(
+                [28.56319718, -80.57682003],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_0e826ade1f54b14096ed7b8f1b63724d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ok",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0edaaf65a89c492fa6f22dc6749ca475 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_f7dcdf50f114dc1ace433981b7bc0e6f = $(`<div id="html_f7dcdf50f114dc1ace433981b7bc0e6f" style="width: 100.0%; height: 100.0%;">CCAFS SLC-40 | Flight 47 · 2018-01-08 | Success (ground pad)</div>`)[0];
+                popup_0edaaf65a89c492fa6f22dc6749ca475.setContent(html_f7dcdf50f114dc1ace433981b7bc0e6f);
+            
+        
+
+        marker_87505ba0bf92ca7623a0c2dc5579fa93.bindPopup(popup_0edaaf65a89c492fa6f22dc6749ca475)
+        ;
+
+        
+    
+    
+            marker_87505ba0bf92ca7623a0c2dc5579fa93.bindTooltip(
+                `<div>
+                     Flight 47 · 2018-01-08
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_87505ba0bf92ca7623a0c2dc5579fa93.setIcon(icon_0e826ade1f54b14096ed7b8f1b63724d);
+            
+    
+            var marker_dbe8623ddabf84ff47a5dbf6a206cac7 = L.marker(
+                [28.56319718, -80.57682003],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_de9affe7f898e2d3c72c9d0c17e90226 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_05cbc9ac6eefe20f1eb890ae97537d2f = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_036fce90ddb16ffb528d08077b04346c = $(`<div id="html_036fce90ddb16ffb528d08077b04346c" style="width: 100.0%; height: 100.0%;">CCAFS SLC-40 | Flight 48 · 2018-01-31 | Controlled (ocean)</div>`)[0];
+                popup_05cbc9ac6eefe20f1eb890ae97537d2f.setContent(html_036fce90ddb16ffb528d08077b04346c);
+            
+        
+
+        marker_dbe8623ddabf84ff47a5dbf6a206cac7.bindPopup(popup_05cbc9ac6eefe20f1eb890ae97537d2f)
+        ;
+
+        
+    
+    
+            marker_dbe8623ddabf84ff47a5dbf6a206cac7.bindTooltip(
+                `<div>
+                     Flight 48 · 2018-01-31
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_dbe8623ddabf84ff47a5dbf6a206cac7.setIcon(icon_de9affe7f898e2d3c72c9d0c17e90226);
+            
+    
+            var marker_e600e86bc611cb43ff2684c953940602 = L.marker(
+                [28.56319718, -80.57682003],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_f3e88f3f3e75c257abbc64bf66bc5414 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e4ff4202f13aef37e14c55ce56baa9aa = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_ccee8161b1fcb5e7597ed86155614c76 = $(`<div id="html_ccee8161b1fcb5e7597ed86155614c76" style="width: 100.0%; height: 100.0%;">CCAFS SLC-40 | Flight 50 · 2018-03-06 | No attempt</div>`)[0];
+                popup_e4ff4202f13aef37e14c55ce56baa9aa.setContent(html_ccee8161b1fcb5e7597ed86155614c76);
+            
+        
+
+        marker_e600e86bc611cb43ff2684c953940602.bindPopup(popup_e4ff4202f13aef37e14c55ce56baa9aa)
+        ;
+
+        
+    
+    
+            marker_e600e86bc611cb43ff2684c953940602.bindTooltip(
+                `<div>
+                     Flight 50 · 2018-03-06
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e600e86bc611cb43ff2684c953940602.setIcon(icon_f3e88f3f3e75c257abbc64bf66bc5414);
+            
+    
+            var marker_ee66529ed8dbe1383a1ce7da3ebf2897 = L.marker(
+                [28.56319718, -80.57682003],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_c6f77f12399c6bb25b92351570ca4720 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8ab9aaaa93814e2110aa086e91ea46f7 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_4a89bef510386176d68dbfc18a83dd94 = $(`<div id="html_4a89bef510386176d68dbfc18a83dd94" style="width: 100.0%; height: 100.0%;">CCAFS SLC-40 | Flight 52 · 2018-04-02 | No attempt</div>`)[0];
+                popup_8ab9aaaa93814e2110aa086e91ea46f7.setContent(html_4a89bef510386176d68dbfc18a83dd94);
+            
+        
+
+        marker_ee66529ed8dbe1383a1ce7da3ebf2897.bindPopup(popup_8ab9aaaa93814e2110aa086e91ea46f7)
+        ;
+
+        
+    
+    
+            marker_ee66529ed8dbe1383a1ce7da3ebf2897.bindTooltip(
+                `<div>
+                     Flight 52 · 2018-04-02
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ee66529ed8dbe1383a1ce7da3ebf2897.setIcon(icon_c6f77f12399c6bb25b92351570ca4720);
+            
+    
+            var marker_812e75d53410c4413e1a8e03d1dbf901 = L.marker(
+                [28.56319718, -80.57682003],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_a6f95a8ac2778c1b0b0aef515c8488e3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ok",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a3a06dc47804bda18cefcfee2db1bb78 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_bd431b277ab50c8b8d18f639e9eb9150 = $(`<div id="html_bd431b277ab50c8b8d18f639e9eb9150" style="width: 100.0%; height: 100.0%;">CCAFS SLC-40 | Flight 53 · 2018-04-18 | Success (drone ship)</div>`)[0];
+                popup_a3a06dc47804bda18cefcfee2db1bb78.setContent(html_bd431b277ab50c8b8d18f639e9eb9150);
+            
+        
+
+        marker_812e75d53410c4413e1a8e03d1dbf901.bindPopup(popup_a3a06dc47804bda18cefcfee2db1bb78)
+        ;
+
+        
+    
+    
+            marker_812e75d53410c4413e1a8e03d1dbf901.bindTooltip(
+                `<div>
+                     Flight 53 · 2018-04-18
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_812e75d53410c4413e1a8e03d1dbf901.setIcon(icon_a6f95a8ac2778c1b0b0aef515c8488e3);
+            
+    
+            var marker_781e5a2441d762fe025ed7a3aa9a3cca = L.marker(
+                [28.56319718, -80.57682003],
+                {
+}
+            ).addTo(marker_cluster_d2e11d1634ea9b787d88508f5ada68eb);
+        
+    
+            var icon_12b9b414368f5150179ee95abbb0955d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_395bfefd363cc52f73dc85bec2f21cf0 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_753596524ad174de736bc6c5bc498640 = $(`<div id="html_753596524ad174de736bc6c5bc498640" style="width: 100.0%; height: 100.0%;">CCAFS SLC-40 | Flight 56 · 2018-06-04 | No attempt</div>`)[0];
+                popup_395bfefd363cc52f73dc85bec2f21cf0.setContent(html_753596524ad174de736bc6c5bc498640);
+            
+        
+
+        marker_781e5a2441d762fe025ed7a3aa9a3cca.bindPopup(popup_395bfefd363cc52f73dc85bec2f21cf0)
+        ;
+
+        
+    
+    
+            marker_781e5a2441d762fe025ed7a3aa9a3cca.bindTooltip(
+                `<div>
+                     Flight 56 · 2018-06-04
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_781e5a2441d762fe025ed7a3aa9a3cca.setIcon(icon_12b9b414368f5150179ee95abbb0955d);
+            
+    
+            marker_cluster_d2e11d1634ea9b787d88508f5ada68eb.addTo(map_03e6f9533007bbc4fca2e147f3f85907);
+        
+    
+            var marker_6391ff8f8fe8b1713351d0120b8171c8 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+  "zIndexOffset": -10,
+  "interactive": false,
+}
+            ).addTo(map_03e6f9533007bbc4fca2e147f3f85907);
+        
+    
+            var div_icon_1d8a5c2b9a1060655ac06efb586b6af0 = L.divIcon({
+  "html": "\u003cspan style=\"background:white;color:#15304b;font:bold 13px Arial;padding:3px 5px;white-space:nowrap\"\u003eCCAFS LC-40\u003c/span\u003e",
+  "iconSize": [145, 18],
+  "iconAnchor": [-18, -8],
+  "className": "empty",
+});
+        
+    
+            marker_6391ff8f8fe8b1713351d0120b8171c8.bindTooltip(
+                `<div>
+                     CCAFS LC-40
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6391ff8f8fe8b1713351d0120b8171c8.setIcon(div_icon_1d8a5c2b9a1060655ac06efb586b6af0);
+            
+    
+            var marker_cd39989508750c8a7a09c99600b62bbc = L.marker(
+                [34.63283416, -120.6107455],
+                {
+  "zIndexOffset": -10,
+  "interactive": false,
+}
+            ).addTo(map_03e6f9533007bbc4fca2e147f3f85907);
+        
+    
+            var div_icon_0614d21a5f1b72935a6e90590d8a1268 = L.divIcon({
+  "html": "\u003cspan style=\"background:white;color:#15304b;font:bold 13px Arial;padding:3px 5px;white-space:nowrap\"\u003eVAFB SLC-4E\u003c/span\u003e",
+  "iconSize": [145, 18],
+  "iconAnchor": [-18, -8],
+  "className": "empty",
+});
+        
+    
+            marker_cd39989508750c8a7a09c99600b62bbc.bindTooltip(
+                `<div>
+                     VAFB SLC-4E
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_cd39989508750c8a7a09c99600b62bbc.setIcon(div_icon_0614d21a5f1b72935a6e90590d8a1268);
+            
+    
+            var marker_f38cd9d3461a1056686d14a518228e6e = L.marker(
+                [28.57325457, -80.64689529],
+                {
+  "zIndexOffset": -10,
+  "interactive": false,
+}
+            ).addTo(map_03e6f9533007bbc4fca2e147f3f85907);
+        
+    
+            var div_icon_76e4566f532dfd0796efbdef3a54c3d3 = L.divIcon({
+  "html": "\u003cspan style=\"background:white;color:#15304b;font:bold 13px Arial;padding:3px 5px;white-space:nowrap\"\u003eKSC LC-39A\u003c/span\u003e",
+  "iconSize": [145, 18],
+  "iconAnchor": [-18, -8],
+  "className": "empty",
+});
+        
+    
+            marker_f38cd9d3461a1056686d14a518228e6e.bindTooltip(
+                `<div>
+                     KSC LC-39A
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f38cd9d3461a1056686d14a518228e6e.setIcon(div_icon_76e4566f532dfd0796efbdef3a54c3d3);
+            
+    
+            var marker_e523a4c54067a0aeb025ca4324c62a39 = L.marker(
+                [28.56319718, -80.57682003],
+                {
+  "zIndexOffset": -10,
+  "interactive": false,
+}
+            ).addTo(map_03e6f9533007bbc4fca2e147f3f85907);
+        
+    
+            var div_icon_0ebc0b2c5a5ac73f0a727134f42c1874 = L.divIcon({
+  "html": "\u003cspan style=\"background:white;color:#15304b;font:bold 13px Arial;padding:3px 5px;white-space:nowrap\"\u003eCCAFS SLC-40\u003c/span\u003e",
+  "iconSize": [145, 18],
+  "iconAnchor": [-18, 35],
+  "className": "empty",
+});
+        
+    
+            marker_e523a4c54067a0aeb025ca4324c62a39.bindTooltip(
+                `<div>
+                     CCAFS SLC-40
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e523a4c54067a0aeb025ca4324c62a39.setIcon(div_icon_0ebc0b2c5a5ac73f0a727134f42c1874);
+            
+</script>
+</html>

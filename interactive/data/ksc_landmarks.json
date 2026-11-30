@@ -1,0 +1,36 @@
+{
+  "source_attribution": "U.S. Census Bureau TIGERweb and \u00a9 OpenStreetMap contributors (ODbL, https://www.openstreetmap.org/copyright), retrieved November 29, 2026",
+  "site_coordinate_source": "IBM Skills Network spacex_launch_geo.csv",
+  "study_area_lonlat": "-80.86,28.49,-80.52,28.66",
+  "method": "Approximate straight-line distances to the mapped feature geometry inside the query extent, and to the Census internal point for Titusville. Road and rail features do not indicate public access or operational state.",
+  "targets": [
+    {
+      "label": "Atlantic shoreline",
+      "latitude": 28.608520342626274,
+      "longitude": -80.59452267639475,
+      "distance_km": 6.4446296313251485,
+      "source": "https://api.openstreetmap.org/api/0.6/map?bbox=-80.62,28.54,-80.56,28.64"
+    },
+    {
+      "label": "Nearest mapped rail segment",
+      "latitude": 28.57249499968983,
+      "longitude": -80.65395000030412,
+      "distance_km": 0.6940657841722081,
+      "source": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation_LargeScale/MapServer/3/query?f=geojson&where=1%3D1&outFields=%2A&outSR=4326&returnGeometry=true&geometry=-80.86%2C28.49%2C-80.52%2C28.66&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects"
+    },
+    {
+      "label": "Nearest mapped secondary road",
+      "latitude": 28.5260732742238,
+      "longitude": -80.64748532092212,
+      "distance_km": 5.246640568172769,
+      "source": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation_LargeScale/MapServer/1/query?f=geojson&where=1%3D1&outFields=%2A&outSR=4326&returnGeometry=true&geometry=-80.86%2C28.49%2C-80.52%2C28.66&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects"
+    },
+    {
+      "label": "Titusville Census internal point",
+      "latitude": 28.5728857,
+      "longitude": -80.8204237,
+      "distance_km": 16.945472481501255,
+      "source": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/25/query?f=geojson&where=GEOID+%3D+%271271900%27&outFields=NAME%2CINTPTLAT%2CINTPTLON&outSR=4326&returnGeometry=false"
+    }
+  ]
+}

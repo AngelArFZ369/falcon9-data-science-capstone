@@ -1,0 +1,4 @@
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+exploration/data/falcon_history.html
