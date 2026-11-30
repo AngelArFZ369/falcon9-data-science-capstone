@@ -2,6 +2,15 @@
 
 Reproducible project draft for IBM Applied Data Science Capstone. The PDF presentation summarizes data collection, exploratory results, interactive views, and the predictive comparison. The companion notebooks contain the procedures and source references. This draft was prepared with AI assistance.
 
+## Review the project
+
+Open the [25-slide presentation](Falcon_9_Capstone.pdf), then use the notebooks to find the code and saved outputs behind each section.
+
+- [Data collection and wrangling](exploration/01_collection_and_wrangling.ipynb)
+- [Exploratory visualizations](exploration/02_eda_visualization.ipynb) and [SQL queries](exploration/03_eda_sql.ipynb)
+- [Folium maps](interactive/Launch_Site_Maps.ipynb) and [Dash application](interactive/spacex_dashboard.py)
+- [Predictive analysis](model/05_predictive_analysis.ipynb)
+
 ## Reproduce the analysis
 
 1. Extract the project ZIP and open a terminal in the project directory. Use an actively supported Python 3 release and install the packages with `python -m pip install -r requirements.txt`.
